@@ -13,8 +13,11 @@ function updateDarkTokens(){const p=palettes.find(x=>x.id===activePalette);if(!p
 function renderPalettes(){const search=$('#paletteSearch').value.toLowerCase().trim(),family=$('#familyFilter').value;const matches=palettes.filter(p=>(!family||p.family===family)&&(p.name+' '+p.family+' '+p.start+' '+p.end+' '+p.id).toLowerCase().includes(search));$('#paletteCount').textContent=matches.length+' of '+palettes.length+' palettes';$('#paletteGrid').innerHTML=matches.map(p=>'<button class="palette" data-palette="'+p.id+'" aria-pressed="'+(p.id===activePalette)+'" aria-label="'+esc(p.name)+'"><span class="sample" style="background:linear-gradient(110deg,'+p.start+' 0%,'+p.end+' 100%)"></span><b>'+esc(p.name)+'</b><small>'+p.start+' → '+p.end+'</small></button>').join('');if(!matches.length)$('#paletteGrid').textContent='No matching palettes.'}
 function renderLibrary(){const s=$('#librarySearch').value.toLowerCase().trim();$('#libraryCount').textContent=lessons.length;const matches=lessons.filter(x=>(x.title+' '+x.titleOr+' canto '+x.canto+' chapter '+x.chapter).toLowerCase().includes(s));$('#lessonList').innerHTML=matches.map(l=>'<button class="lesson '+(l.id===lesson?.id?'active':'')+'" data-lesson="'+esc(l.id)+'" aria-current="'+(l.id===lesson?.id?'true':'false')+'"><small>SB '+esc(l.canto)+'.'+esc(l.chapter)+' · '+esc(l.duration)+'</small><b>'+esc(l.title)+'</b><small lang="or">'+esc(l.titleOr)+'</small></button>').join('')||'<p class="muted small">No matching discourses.</p>'}
 function getId(){let saved=new URLSearchParams(location.search).get('video');return lessons.find(x=>x.id===saved)?.id||lessons.find(x=>x.id===document.body.dataset.lesson)?.id||lessons[0]?.id}
-function lessonURL(l=lesson){return new URL('lesson-'+l.id+'.html',location.href).href}
-function shareLink(){return 'https://wa.me/?text='+encodeURIComponent('Shravanam Lab · ଶ୍ରବଣମ୍ ଲ୍ୟାବ୍\n'+lesson.title+'\n'+lesson.titleOr+'\nEnglish + Odia learning pack\n'+lessonURL())}
+const shareVariant=document.body.dataset.shareLang==='or'?'or':'en';
+function lessonURL(l=lesson,variant=shareVariant){return new URL('lesson-'+l.id+(variant==='or'?'-or':'')+'.html',location.href).href}
+function shareTitle(){return shareVariant==='or'?lesson.titleOr:lesson.title}
+function shareDescription(){return shareVariant==='or'?'ଓଡ଼ିଆ ଓ ଇଂରାଜୀ ଶିକ୍ଷଣ ସାମଗ୍ରୀ':'English + Odia learning pack'}
+function shareLink(){return 'https://wa.me/?text='+encodeURIComponent((shareVariant==='or'?'ଶ୍ରବଣମ୍ ଲ୍ୟାବ୍':'Shravanam Lab')+'\n'+shareTitle()+'\n'+shareDescription()+'\n'+lessonURL())}
 function updateProgress(){const checks=$$('.reflection input');const n=checks.filter(c=>c.checked).length;$('#done').textContent=n;$('#progressFill').style.width=(n/6*100)+'%';$('.track').setAttribute('aria-valuenow',n)}
 function syncToggleAll(){const all=$$('#qaList details').every(d=>d.open);$('#toggleAll').textContent=all?'Hide all answers':'Reveal all answers'}
 function renderLesson(id,changeURL=false){lesson=lessons.find(l=>l.id===id);if(!lesson)return;if(changeURL){location.href=lessonURL(lesson);return}$('#title').textContent=lesson.title;$('#titleOr').textContent=lesson.titleOr;$('#breadcrumb').textContent='Canto '+lesson.canto+' · Chapter '+lesson.chapter;$('#meta').textContent='Canto '+lesson.canto+' · Chapter '+lesson.chapter+(lesson.verses?' · Verses '+lesson.verses:'')+' · '+lesson.duration+(lesson.date?' · '+lesson.date:'');$('#duration').textContent=lesson.duration;$('#sourceVideo').href=lesson.source;$('#video').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(lesson.id)+'" title="'+esc(lesson.title)+' — original YouTube discourse" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>'; // summary content is trusted, curated local repository HTML (paragraphs and emphasis only).
@@ -70,16 +73,20 @@ $('#practiceContent').addEventListener('click',e=>{
 $('#practiceContent').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.input){e.preventDefault();checkOne(e.target.dataset.input)}});
 for(const area of [$('#practiceContent'),$('#applicationContent')])area.addEventListener('input',e=>{if(!e.target.dataset.draft)return;const key='shravanam-drafts-'+lesson.id;let drafts=safeGet(key,{});drafts[e.target.dataset.draft]=e.target.value;safeSet(key,drafts)});
 function renderSharing(){
-  const url=lessonURL(),msg=lesson.title+' — '+lesson.titleOr+'\n'+url, img='og-'+lesson.id+'.png';
-  $('#shareImage').src=img;$('#shareImage').alt=lesson.title+' — Shravanam Lab sharing card';
+  const url=lessonURL(),msg=shareTitle()+'\n'+url, img='og-'+lesson.id+(shareVariant==='or'?'-or':'')+'.png';
+  $('#shareImage').src=img;$('#shareImage').alt=shareTitle()+' — '+(shareVariant==='or'?'ଶ୍ରବଣମ୍ ଲ୍ୟାବ୍':'Shravanam Lab sharing card');
+  $('#shareEnglishPage').href=lessonURL(lesson,'en')+'#sharing';$('#shareOdiaPage').href=lessonURL(lesson,'or')+'#sharing';
+  $('#shareEnglishPage').toggleAttribute('aria-current',shareVariant==='en');$('#shareOdiaPage').toggleAttribute('aria-current',shareVariant==='or');
+  $('#activeShareLanguage').textContent=shareVariant==='or'?'ଓଡ଼ିଆ ପ୍ରିଭ୍ୟୁ ବଛାଯାଇଛି · Odia preview selected':'English preview selected · ଇଂରାଜୀ ପ୍ରିଭ୍ୟୁ';
+  $('#shareHero').textContent=shareVariant==='or'?'WhatsApp · ଓଡ଼ିଆ':'Share on WhatsApp · English';
   $('#shareWa').href=shareLink();$('#shareFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
   $('#shareThreads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(msg);
-  $('#downloadImage').href=img;$('#downloadImage').download='shravanam-'+lesson.id+'.png';
+  $('#downloadImage').href=img;$('#downloadImage').download='shravanam-'+lesson.id+'-'+shareVariant+'.png';
   $('#shareNative').hidden=!navigator.share;
   $('#shareStatus').textContent=''; 
 }
 $('#copyLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lessonURL());$('#shareStatus').textContent='Lesson link copied. · ଲିଙ୍କ୍ କପି ହେଲା।'}catch{$('#shareStatus').textContent=lessonURL()}});
-$('#shareNative').addEventListener('click',async()=>{try{const url=lessonURL();await navigator.share({title:lesson.title,text:lesson.titleOr,url})}catch(e){if(e.name!=='AbortError')$('#shareStatus').textContent='Copy the lesson link to share manually.'}});
+$('#shareNative').addEventListener('click',async()=>{try{const url=lessonURL();await navigator.share({title:shareTitle(),text:shareDescription(),url})}catch(e){if(e.name!=='AbortError')$('#shareStatus').textContent='Copy the lesson link to share manually.'}});
 function bigger(on){document.body.classList.toggle('large-text',on);$('#textSize').setAttribute('aria-pressed',String(on));$('#textSize').textContent=on?'A− Default text':'A+ Larger text';safeSet('shravanam-large-text',on)}
 $('#textSize').addEventListener('click',()=>bigger(!document.body.classList.contains('large-text')));
 bigger(safeGet('shravanam-large-text',false));

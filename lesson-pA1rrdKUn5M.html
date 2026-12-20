@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 </head>
-<body data-lang="both" data-lesson="pA1rrdKUn5M">
+<body data-share-lang="en" data-lang="both" data-lesson="pA1rrdKUn5M">
 <a href="#main" class="skip">Skip to learning content</a>
 <header class="top">
   <a class="brand" href="#library" aria-label="Shravanam Lab home"><span class="lotus" aria-hidden="true">❀</span><span><strong>Shravanam Lab</strong><small lang="or">ଶ୍ରବଣମ୍ ଲ୍ୟାବ୍</small></span></a>
@@ -91,7 +91,12 @@
     <div class="section-title"><h2>Share this discourse <span lang="or">· ବାଣ୍ଟନ୍ତୁ</span></h2></div>
     <div class="panel share-panel">
       <img id="shareImage" width="1200" height="630" alt="Shravanam Lab lesson preview">
-      <div><h3>Share the learning page</h3><p class="muted">Each discourse has its own link and preview card. Instagram posts usually require uploading the image manually.</p>
+      <div><h3>Share the learning page</h3><p class="muted">Choose a preview language. Both links open the same bilingual learning content.</p>
+      <nav class="share-language" aria-label="Social preview language">
+        <a id="shareEnglishPage" class="outline" lang="en">English preview</a>
+        <a id="shareOdiaPage" class="outline" lang="or">ଓଡ଼ିଆ ପ୍ରିଭ୍ୟୁ</a>
+      </nav><p class="muted small" id="activeShareLanguage"></p>
+      <p class="muted small">For Instagram posts, download the selected preview image and upload it manually.</p>
       <div class="actions share-tools"><a id="shareWa" class="primary" target="_blank" rel="noopener">WhatsApp</a><a id="shareFb" class="outline" target="_blank" rel="noopener">Facebook</a><a id="shareThreads" class="outline" target="_blank" rel="noopener">Threads</a><a id="shareInsta" class="outline" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><button class="outline" id="shareNative" hidden>Share…</button><a id="downloadImage" class="outline" download>Download share image</a><button id="copyLink" class="outline">Copy lesson link</button></div>
       <p id="shareStatus" class="muted small" aria-live="polite"></p></div>
     </div>
