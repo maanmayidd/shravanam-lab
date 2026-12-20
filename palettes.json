@@ -1,0 +1,771 @@
+{
+  "source": "https://github.com/nbnayak88/ColorsLab-108/blob/main/data/palettes.json",
+  "sourceVersion": "1.0.0",
+  "sourceUpdated": "2026-11-08",
+  "palettes": [
+    {
+      "id": 1,
+      "name": "Ocean & Sapphire 1",
+      "family": "Ocean & Sapphire",
+      "start": "#329ED8",
+      "end": "#D7F1FF"
+    },
+    {
+      "id": 2,
+      "name": "Ocean & Sapphire 2",
+      "family": "Ocean & Sapphire",
+      "start": "#438DE9",
+      "end": "#DCEBFF"
+    },
+    {
+      "id": 3,
+      "name": "Ocean & Sapphire 3",
+      "family": "Ocean & Sapphire",
+      "start": "#299FC6",
+      "end": "#D6F7FF"
+    },
+    {
+      "id": 4,
+      "name": "Ocean & Sapphire 4",
+      "family": "Ocean & Sapphire",
+      "start": "#527FE5",
+      "end": "#E2E9FF"
+    },
+    {
+      "id": 5,
+      "name": "Ocean & Sapphire 5",
+      "family": "Ocean & Sapphire",
+      "start": "#3CADD9",
+      "end": "#DDF5FF"
+    },
+    {
+      "id": 6,
+      "name": "Ocean & Sapphire 6",
+      "family": "Ocean & Sapphire",
+      "start": "#568FEF",
+      "end": "#E5F0FF"
+    },
+    {
+      "id": 7,
+      "name": "Ocean & Sapphire 7",
+      "family": "Ocean & Sapphire",
+      "start": "#3395BF",
+      "end": "#E0F7FF"
+    },
+    {
+      "id": 8,
+      "name": "Ocean & Sapphire 8",
+      "family": "Ocean & Sapphire",
+      "start": "#4CACEB",
+      "end": "#E2F4FF"
+    },
+    {
+      "id": 9,
+      "name": "Ocean & Sapphire 9",
+      "family": "Ocean & Sapphire",
+      "start": "#369CCF",
+      "end": "#D6EEFF"
+    },
+    {
+      "id": 10,
+      "name": "Ocean & Sapphire 10",
+      "family": "Ocean & Sapphire",
+      "start": "#5686D9",
+      "end": "#E1F5FF"
+    },
+    {
+      "id": 11,
+      "name": "Turquoise & Aqua 1",
+      "family": "Turquoise & Aqua",
+      "start": "#37C5C8",
+      "end": "#D9FAFA"
+    },
+    {
+      "id": 12,
+      "name": "Turquoise & Aqua 2",
+      "family": "Turquoise & Aqua",
+      "start": "#31BFD7",
+      "end": "#E0F9FF"
+    },
+    {
+      "id": 13,
+      "name": "Turquoise & Aqua 3",
+      "family": "Turquoise & Aqua",
+      "start": "#35C8B4",
+      "end": "#DDFBF2"
+    },
+    {
+      "id": 14,
+      "name": "Turquoise & Aqua 4",
+      "family": "Turquoise & Aqua",
+      "start": "#3CC7E5",
+      "end": "#DDF7FF"
+    },
+    {
+      "id": 15,
+      "name": "Turquoise & Aqua 5",
+      "family": "Turquoise & Aqua",
+      "start": "#48C9D3",
+      "end": "#E2FAFB"
+    },
+    {
+      "id": 16,
+      "name": "Turquoise & Aqua 6",
+      "family": "Turquoise & Aqua",
+      "start": "#3FCABF",
+      "end": "#E2FFF8"
+    },
+    {
+      "id": 17,
+      "name": "Turquoise & Aqua 7",
+      "family": "Turquoise & Aqua",
+      "start": "#46B8D6",
+      "end": "#E5FAFF"
+    },
+    {
+      "id": 18,
+      "name": "Turquoise & Aqua 8",
+      "family": "Turquoise & Aqua",
+      "start": "#32BDAF",
+      "end": "#DDF8F3"
+    },
+    {
+      "id": 19,
+      "name": "Turquoise & Aqua 9",
+      "family": "Turquoise & Aqua",
+      "start": "#46C6E1",
+      "end": "#E5FAFF"
+    },
+    {
+      "id": 20,
+      "name": "Turquoise & Aqua 10",
+      "family": "Turquoise & Aqua",
+      "start": "#4ACFC8",
+      "end": "#E2FCF7"
+    },
+    {
+      "id": 21,
+      "name": "Emerald & Jade 1",
+      "family": "Emerald & Jade",
+      "start": "#42C58D",
+      "end": "#E0FAEC"
+    },
+    {
+      "id": 22,
+      "name": "Emerald & Jade 2",
+      "family": "Emerald & Jade",
+      "start": "#36BDA1",
+      "end": "#DDF9EE"
+    },
+    {
+      "id": 23,
+      "name": "Emerald & Jade 3",
+      "family": "Emerald & Jade",
+      "start": "#53C78E",
+      "end": "#E6F9E8"
+    },
+    {
+      "id": 24,
+      "name": "Emerald & Jade 4",
+      "family": "Emerald & Jade",
+      "start": "#3CBF96",
+      "end": "#E2FBF0"
+    },
+    {
+      "id": 25,
+      "name": "Emerald & Jade 5",
+      "family": "Emerald & Jade",
+      "start": "#5ACA9A",
+      "end": "#E5FFF0"
+    },
+    {
+      "id": 26,
+      "name": "Emerald & Jade 6",
+      "family": "Emerald & Jade",
+      "start": "#48BE80",
+      "end": "#E4F8E4"
+    },
+    {
+      "id": 27,
+      "name": "Emerald & Jade 7",
+      "family": "Emerald & Jade",
+      "start": "#36C2A7",
+      "end": "#DDF9F2"
+    },
+    {
+      "id": 28,
+      "name": "Emerald & Jade 8",
+      "family": "Emerald & Jade",
+      "start": "#55CC9C",
+      "end": "#E8FFF3"
+    },
+    {
+      "id": 29,
+      "name": "Emerald & Jade 9",
+      "family": "Emerald & Jade",
+      "start": "#4FC58C",
+      "end": "#E9F9E5"
+    },
+    {
+      "id": 30,
+      "name": "Emerald & Jade 10",
+      "family": "Emerald & Jade",
+      "start": "#40CBA5",
+      "end": "#E3FCF1"
+    },
+    {
+      "id": 31,
+      "name": "Lavender & Indigo 1",
+      "family": "Lavender & Indigo",
+      "start": "#9576E7",
+      "end": "#EFE7FF"
+    },
+    {
+      "id": 32,
+      "name": "Lavender & Indigo 2",
+      "family": "Lavender & Indigo",
+      "start": "#7888E9",
+      "end": "#E8EDFF"
+    },
+    {
+      "id": 33,
+      "name": "Lavender & Indigo 3",
+      "family": "Lavender & Indigo",
+      "start": "#A17CEB",
+      "end": "#F1E8FF"
+    },
+    {
+      "id": 34,
+      "name": "Lavender & Indigo 4",
+      "family": "Lavender & Indigo",
+      "start": "#8296EC",
+      "end": "#E8EFFF"
+    },
+    {
+      "id": 35,
+      "name": "Lavender & Indigo 5",
+      "family": "Lavender & Indigo",
+      "start": "#A38AEF",
+      "end": "#F0E9FF"
+    },
+    {
+      "id": 36,
+      "name": "Lavender & Indigo 6",
+      "family": "Lavender & Indigo",
+      "start": "#A27FE0",
+      "end": "#F2EAFF"
+    },
+    {
+      "id": 37,
+      "name": "Lavender & Indigo 7",
+      "family": "Lavender & Indigo",
+      "start": "#7983E1",
+      "end": "#EBEDFF"
+    },
+    {
+      "id": 38,
+      "name": "Lavender & Indigo 8",
+      "family": "Lavender & Indigo",
+      "start": "#AE8AE9",
+      "end": "#F5EAFF"
+    },
+    {
+      "id": 39,
+      "name": "Lavender & Indigo 9",
+      "family": "Lavender & Indigo",
+      "start": "#8B8CEB",
+      "end": "#EEEFFF"
+    },
+    {
+      "id": 40,
+      "name": "Lavender & Indigo 10",
+      "family": "Lavender & Indigo",
+      "start": "#A57DE4",
+      "end": "#F5ECFF"
+    },
+    {
+      "id": 41,
+      "name": "Rose & Magenta 1",
+      "family": "Rose & Magenta",
+      "start": "#E57CA8",
+      "end": "#FFE5F0"
+    },
+    {
+      "id": 42,
+      "name": "Rose & Magenta 2",
+      "family": "Rose & Magenta",
+      "start": "#D978B1",
+      "end": "#FCE7F4"
+    },
+    {
+      "id": 43,
+      "name": "Rose & Magenta 3",
+      "family": "Rose & Magenta",
+      "start": "#E889C7",
+      "end": "#FFE8F6"
+    },
+    {
+      "id": 44,
+      "name": "Rose & Magenta 4",
+      "family": "Rose & Magenta",
+      "start": "#E77F9D",
+      "end": "#FFE8ED"
+    },
+    {
+      "id": 45,
+      "name": "Rose & Magenta 5",
+      "family": "Rose & Magenta",
+      "start": "#D881C4",
+      "end": "#F8E7FA"
+    },
+    {
+      "id": 46,
+      "name": "Rose & Magenta 6",
+      "family": "Rose & Magenta",
+      "start": "#EF8CAC",
+      "end": "#FFE9F1"
+    },
+    {
+      "id": 47,
+      "name": "Rose & Magenta 7",
+      "family": "Rose & Magenta",
+      "start": "#D779A1",
+      "end": "#FCE7EF"
+    },
+    {
+      "id": 48,
+      "name": "Rose & Magenta 8",
+      "family": "Rose & Magenta",
+      "start": "#E17EC3",
+      "end": "#FCE8FA"
+    },
+    {
+      "id": 49,
+      "name": "Rose & Magenta 9",
+      "family": "Rose & Magenta",
+      "start": "#E78FB6",
+      "end": "#FFEAF4"
+    },
+    {
+      "id": 50,
+      "name": "Rose & Magenta 10",
+      "family": "Rose & Magenta",
+      "start": "#E98A9F",
+      "end": "#FFF0F1"
+    },
+    {
+      "id": 51,
+      "name": "Coral & Peach 1",
+      "family": "Coral & Peach",
+      "start": "#F18A76",
+      "end": "#FFF0E6"
+    },
+    {
+      "id": 52,
+      "name": "Coral & Peach 2",
+      "family": "Coral & Peach",
+      "start": "#F3A05F",
+      "end": "#FFF1DB"
+    },
+    {
+      "id": 53,
+      "name": "Coral & Peach 3",
+      "family": "Coral & Peach",
+      "start": "#EE9B7C",
+      "end": "#FFF0E2"
+    },
+    {
+      "id": 54,
+      "name": "Coral & Peach 4",
+      "family": "Coral & Peach",
+      "start": "#EF8F83",
+      "end": "#FFEAE5"
+    },
+    {
+      "id": 55,
+      "name": "Coral & Peach 5",
+      "family": "Coral & Peach",
+      "start": "#EFA36F",
+      "end": "#FFF2DF"
+    },
+    {
+      "id": 56,
+      "name": "Coral & Peach 6",
+      "family": "Coral & Peach",
+      "start": "#F29C70",
+      "end": "#FFF0E0"
+    },
+    {
+      "id": 57,
+      "name": "Coral & Peach 7",
+      "family": "Coral & Peach",
+      "start": "#EC817D",
+      "end": "#FFE9E9"
+    },
+    {
+      "id": 58,
+      "name": "Coral & Peach 8",
+      "family": "Coral & Peach",
+      "start": "#F0A07D",
+      "end": "#FFF2E9"
+    },
+    {
+      "id": 59,
+      "name": "Coral & Peach 9",
+      "family": "Coral & Peach",
+      "start": "#DD9178",
+      "end": "#FCEDE5"
+    },
+    {
+      "id": 60,
+      "name": "Coral & Peach 10",
+      "family": "Coral & Peach",
+      "start": "#F3AA88",
+      "end": "#FFF1E8"
+    },
+    {
+      "id": 61,
+      "name": "Gold & Amber 1",
+      "family": "Gold & Amber",
+      "start": "#E9B54B",
+      "end": "#FFF3D1"
+    },
+    {
+      "id": 62,
+      "name": "Gold & Amber 2",
+      "family": "Gold & Amber",
+      "start": "#E9AD56",
+      "end": "#FFF0D7"
+    },
+    {
+      "id": 63,
+      "name": "Gold & Amber 3",
+      "family": "Gold & Amber",
+      "start": "#E6B85E",
+      "end": "#FFF5DC"
+    },
+    {
+      "id": 64,
+      "name": "Gold & Amber 4",
+      "family": "Gold & Amber",
+      "start": "#EDB54F",
+      "end": "#FFF5D9"
+    },
+    {
+      "id": 65,
+      "name": "Gold & Amber 5",
+      "family": "Gold & Amber",
+      "start": "#E8C052",
+      "end": "#FFF9DA"
+    },
+    {
+      "id": 66,
+      "name": "Gold & Amber 6",
+      "family": "Gold & Amber",
+      "start": "#E9AE62",
+      "end": "#FFF2D8"
+    },
+    {
+      "id": 67,
+      "name": "Gold & Amber 7",
+      "family": "Gold & Amber",
+      "start": "#DBB46C",
+      "end": "#FFF6E4"
+    },
+    {
+      "id": 68,
+      "name": "Gold & Amber 8",
+      "family": "Gold & Amber",
+      "start": "#E8BD58",
+      "end": "#FFF8D6"
+    },
+    {
+      "id": 69,
+      "name": "Gold & Amber 9",
+      "family": "Gold & Amber",
+      "start": "#EFC061",
+      "end": "#FFF6DE"
+    },
+    {
+      "id": 70,
+      "name": "Gold & Amber 10",
+      "family": "Gold & Amber",
+      "start": "#E4AE4D",
+      "end": "#FFF3D9"
+    },
+    {
+      "id": 71,
+      "name": "Lime & Green 1",
+      "family": "Lime & Green",
+      "start": "#A3D65A",
+      "end": "#F0FBD9"
+    },
+    {
+      "id": 72,
+      "name": "Lime & Green 2",
+      "family": "Lime & Green",
+      "start": "#B5D85C",
+      "end": "#F6FBDD"
+    },
+    {
+      "id": 73,
+      "name": "Lime & Green 3",
+      "family": "Lime & Green",
+      "start": "#8FD36E",
+      "end": "#E9FADD"
+    },
+    {
+      "id": 74,
+      "name": "Lime & Green 4",
+      "family": "Lime & Green",
+      "start": "#A7D779",
+      "end": "#F1FAE3"
+    },
+    {
+      "id": 75,
+      "name": "Lime & Green 5",
+      "family": "Lime & Green",
+      "start": "#9BD45E",
+      "end": "#EBFBD7"
+    },
+    {
+      "id": 76,
+      "name": "Lime & Green 6",
+      "family": "Lime & Green",
+      "start": "#85CD78",
+      "end": "#E8FBE2"
+    },
+    {
+      "id": 77,
+      "name": "Lime & Green 7",
+      "family": "Lime & Green",
+      "start": "#B6D96C",
+      "end": "#F7FBDD"
+    },
+    {
+      "id": 78,
+      "name": "Lime & Green 8",
+      "family": "Lime & Green",
+      "start": "#96D184",
+      "end": "#E8FAE4"
+    },
+    {
+      "id": 79,
+      "name": "Lime & Green 9",
+      "family": "Lime & Green",
+      "start": "#ACD65B",
+      "end": "#F4FBDD"
+    },
+    {
+      "id": 80,
+      "name": "Lime & Green 10",
+      "family": "Lime & Green",
+      "start": "#A2D975",
+      "end": "#EDFAE2"
+    },
+    {
+      "id": 81,
+      "name": "Hybrid Aurora 1",
+      "family": "Hybrid Aurora",
+      "start": "#58B5DB",
+      "end": "#EAE7FF"
+    },
+    {
+      "id": 82,
+      "name": "Hybrid Aurora 2",
+      "family": "Hybrid Aurora",
+      "start": "#4BCDA9",
+      "end": "#E4F1FF"
+    },
+    {
+      "id": 83,
+      "name": "Hybrid Aurora 3",
+      "family": "Hybrid Aurora",
+      "start": "#F08E86",
+      "end": "#E5F7FF"
+    },
+    {
+      "id": 84,
+      "name": "Hybrid Aurora 4",
+      "family": "Hybrid Aurora",
+      "start": "#9987E8",
+      "end": "#DFFAF7"
+    },
+    {
+      "id": 85,
+      "name": "Hybrid Aurora 5",
+      "family": "Hybrid Aurora",
+      "start": "#F1A07F",
+      "end": "#F0E8FF"
+    },
+    {
+      "id": 86,
+      "name": "Hybrid Aurora 6",
+      "family": "Hybrid Aurora",
+      "start": "#E78AB6",
+      "end": "#E2F5FF"
+    },
+    {
+      "id": 87,
+      "name": "Hybrid Aurora 7",
+      "family": "Hybrid Aurora",
+      "start": "#65A8E7",
+      "end": "#E9FADD"
+    },
+    {
+      "id": 88,
+      "name": "Hybrid Aurora 8",
+      "family": "Hybrid Aurora",
+      "start": "#ECA16D",
+      "end": "#E2FBEE"
+    },
+    {
+      "id": 89,
+      "name": "Hybrid Aurora 9",
+      "family": "Hybrid Aurora",
+      "start": "#B18AE4",
+      "end": "#E1F6FF"
+    },
+    {
+      "id": 90,
+      "name": "Hybrid Aurora 10",
+      "family": "Hybrid Aurora",
+      "start": "#4FC5A3",
+      "end": "#EEE9FF"
+    },
+    {
+      "id": 91,
+      "name": "Premium Enterprise 1",
+      "family": "Premium Enterprise",
+      "start": "#5A9DDC",
+      "end": "#E5F3FF"
+    },
+    {
+      "id": 92,
+      "name": "Premium Enterprise 2",
+      "family": "Premium Enterprise",
+      "start": "#43BDB8",
+      "end": "#E2F9F6"
+    },
+    {
+      "id": 93,
+      "name": "Premium Enterprise 3",
+      "family": "Premium Enterprise",
+      "start": "#9382DF",
+      "end": "#F0EAFF"
+    },
+    {
+      "id": 94,
+      "name": "Premium Enterprise 4",
+      "family": "Premium Enterprise",
+      "start": "#529DD7",
+      "end": "#E2F6FF"
+    },
+    {
+      "id": 95,
+      "name": "Premium Enterprise 5",
+      "family": "Premium Enterprise",
+      "start": "#52BF93",
+      "end": "#E4F9ED"
+    },
+    {
+      "id": 96,
+      "name": "Premium Enterprise 6",
+      "family": "Premium Enterprise",
+      "start": "#B08ADE",
+      "end": "#F5EBFF"
+    },
+    {
+      "id": 97,
+      "name": "Premium Enterprise 7",
+      "family": "Premium Enterprise",
+      "start": "#EB947E",
+      "end": "#FFF0E8"
+    },
+    {
+      "id": 98,
+      "name": "Premium Enterprise 8",
+      "family": "Premium Enterprise",
+      "start": "#DFB45C",
+      "end": "#FFF6DD"
+    },
+    {
+      "id": 99,
+      "name": "Premium Enterprise 9",
+      "family": "Premium Enterprise",
+      "start": "#45B9D8",
+      "end": "#E2F9FF"
+    },
+    {
+      "id": 100,
+      "name": "Premium Enterprise 10",
+      "family": "Premium Enterprise",
+      "start": "#7C8DE0",
+      "end": "#E9EEFF"
+    },
+    {
+      "name": "India · Asia",
+      "region": "Asia",
+      "start": "#F0A46F",
+      "end": "#FFF3DC",
+      "id": 101,
+      "family": "Country inspirations"
+    },
+    {
+      "name": "Bangladesh · Asia",
+      "region": "Asia",
+      "start": "#43BF8F",
+      "end": "#E2F9EC",
+      "id": 102,
+      "family": "Country inspirations"
+    },
+    {
+      "name": "Bhutan · Asia",
+      "region": "Asia",
+      "start": "#F0B05F",
+      "end": "#FFF4DB",
+      "id": 103,
+      "family": "Country inspirations"
+    },
+    {
+      "name": "Brazil · Americas",
+      "region": "Americas",
+      "start": "#57CB88",
+      "end": "#E7FAD9",
+      "id": 104,
+      "family": "Country inspirations"
+    },
+    {
+      "name": "Australia · Oceania",
+      "region": "Oceania",
+      "start": "#5D96E4",
+      "end": "#E7F0FF",
+      "id": 105,
+      "family": "Country inspirations"
+    },
+    {
+      "name": "Belgium · Europe",
+      "region": "Europe",
+      "start": "#E8BC62",
+      "end": "#FFF7DA",
+      "id": 106,
+      "family": "Country inspirations"
+    },
+    {
+      "name": "Bahrain · Asia",
+      "region": "Asia",
+      "start": "#E48A9C",
+      "end": "#FFF0F3",
+      "id": 107,
+      "family": "Country inspirations"
+    },
+    {
+      "name": "Argentina · Americas",
+      "region": "Americas",
+      "start": "#61B7E5",
+      "end": "#E3F6FF",
+      "id": 108,
+      "family": "Country inspirations"
+    }
+  ]
+}

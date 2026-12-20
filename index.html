@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shravanam Lab · ଶ୍ରବଣମ୍ ଲ୍ୟାବ୍</title>
+<meta name="description" content="Listen, reflect and learn through bilingual Srimad Bhagavatam discourses.">
+<meta property="og:title" content="Shravanam Lab · English–Odia Bhagavatam learning">
+<meta property="og:description" content="Watch the discourse, read summaries and explore six questions and answers in English and Odia.">
+<meta property="og:url" content="https://maanmayidd.github.io/shravanam-lab/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Oriya:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body data-lang="both">
+<a href="#main" class="skip">Skip to learning content</a>
+<header class="top">
+  <a class="brand" href="#library" aria-label="Shravanam Lab home"><span class="lotus" aria-hidden="true">❀</span><span><strong>Shravanam Lab</strong><small lang="or">ଶ୍ରବଣମ୍ ଲ୍ୟାବ୍</small></span></a>
+  <nav aria-label="Page navigation"><a href="#watch">Watch</a><a href="#summary">Summary</a><a href="#questions">Questions</a></nav>
+  <div class="tools"><button id="themeOpen" class="outline"><span id="themeDot" class="theme-dot"></span> 108 Colors</button><button id="darkToggle" class="icon-btn" aria-label="Switch to dark mode" aria-pressed="false">☾</button></div>
+</header>
+<div class="shell">
+<aside class="side" id="library" aria-label="Discourse library">
+  <div class="section-label">Discourse library <span id="libraryCount"></span></div>
+  <label class="search-label" for="librarySearch">Find a discourse</label>
+  <input id="librarySearch" type="search" placeholder="Search titles or chapters">
+  <div id="lessonList"></div>
+  <div class="side-foot"><a href="https://nbnayak88.github.io/mission-pie-108/#sb-1-1-1" target="_blank" rel="noopener">Explore Mission PIE 108 ↗</a></div>
+</aside>
+<main id="main">
+  <div class="crumb">Shravanam Lab <span>›</span> Srimad Bhagavatam <span>›</span> <span id="breadcrumb">Canto 2 · Chapter 6</span></div>
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Srimad Bhagavatam</p>
+      <h1 id="title">From Knowledge to Divine Love</h1>
+      <h2 id="titleOr" lang="or">ଜ୍ଞାନରୁ ଦିବ୍ୟ ପ୍ରେମ</h2>
+      <p class="hero-meta" id="meta">Canto 2 · Chapter 6 · 46 min</p>
+      <p class="hero-quote">Listen with attention. Reflect with humility. Serve with love.</p>
+      <div class="actions"><a class="primary" href="#watch">Begin learning</a><button id="shareHero" class="outline">Share on WhatsApp</button></div>
+    </div>
+  </section>
+  <div class="language-bar" aria-label="Language selection">
+    <span>Language / ଭାଷା</span>
+    <div class="segmented" role="group" aria-label="Content language"><button data-language="both" aria-pressed="true">Bilingual</button><button data-language="en" aria-pressed="false">English</button><button data-language="or" aria-pressed="false" lang="or">ଓଡ଼ିଆ</button></div>
+  </div>
+  <section id="watch" class="content-section">
+    <div class="section-title"><h2>Listen to the discourse <span lang="or">· ଶ୍ରବଣ</span></h2></div>
+    <div class="panel video-panel">
+      <div class="video" id="video"></div>
+      <div class="video-footer"><span id="duration">~46 minutes</span><a id="sourceVideo" href="https://www.youtube.com/watch?v=pA1rrdKUn5M" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
+    </div>
+  </section>
+  <section id="summary" class="content-section">
+    <div class="section-title"><h2>Understand the teaching <span lang="or">· ସାରାଂଶ</span></h2></div>
+    <div class="summary-grid">
+      <article class="panel lang-en"><h3>English summary</h3><div id="summaryEn"></div></article>
+      <article class="panel lang-or" lang="or"><h3>ଓଡ଼ିଆ ସାରାଂଶ</h3><div id="summaryOr"></div></article>
+    </div>
+  </section>
+  <section id="questions" class="content-section">
+    <div class="section-title"><h2>Reflect &amp; discover <span lang="or">· ପ୍ରଶ୍ନ ଓ ଉତ୍ତର</span></h2></div>
+    <p class="muted">Pause to answer each question yourself before revealing the suggested answer.</p>
+    <div class="q-toolbar"><button class="outline" id="toggleAll">Reveal all answers</button></div>
+    <div id="qaList"></div>
+  </section>
+  <section class="panel source-note"><h3>About this learning pack</h3><p>AI-assisted learning adaptation of the spoken discourse, not a verbatim scripture translation. Automatic captions can misrecognize Sanskrit and proper names; verify exact quotations against the original recording and a trusted edition.</p><a id="shareBottom" href="https://wa.me/" class="primary" target="_blank" rel="noopener">Share the learning page</a></section>
+  <footer>PIE · Principle Is Everything <span>·</span> Architecting experiences for a better world.</footer>
+</main>
+<aside class="side right" aria-label="Learning journey">
+  <div class="section-label">Your learning journey</div>
+  <div class="panel progress">
+    <p class="progress-number"><span id="done">0</span>/6</p><p class="muted">Questions reflected on</p><div class="track" role="progressbar" aria-label="Questions reflected on" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div id="progressFill"></div></div>
+  </div>
+  <nav class="journey" aria-label="Jump to learning activity">
+    <a href="#watch"><span class="step">1</span><span><b>Listen</b><small>Original discourse</small></span></a>
+    <a href="#summary"><span class="step">2</span><span><b>Understand</b><small>Bilingual summaries</small></span></a>
+    <a href="#questions"><span class="step">3</span><span><b>Reflect</b><small>Six questions &amp; answers</small></span></a>
+  </nav>
+  <div class="side-foot"><button class="outline full" id="resetProgress">Reset reflection progress</button><p class="muted small">Your progress and theme are stored only in this browser.</p></div>
+</aside>
+</div>
+<dialog id="themeDialog" aria-labelledby="themeHeading">
+  <div class="dialog-header"><div><h2 id="themeHeading">ColorsLab 108</h2><p class="muted">Choose a two-color gradient for your learning space.</p></div><button id="themeClose" class="icon-btn" aria-label="Close colors">×</button></div>
+  <div class="palette-controls"><input type="search" id="paletteSearch" placeholder="Find a color or family" aria-label="Search color palettes"><select id="familyFilter" aria-label="Filter by color family"><option value="">All families</option></select></div>
+  <div class="palette-meta"><span id="paletteCount" role="status">108 palettes</span><button class="outline" id="themeReset">Reset to rose</button></div>
+  <div id="paletteGrid" class="palette-grid"></div>
+  <p class="small muted">100 studio gradients and 8 country inspirations from the <a href="https://nbnayak88.github.io/ColorsLab-108/" target="_blank" rel="noopener">ColorsLab-108 registry</a>.</p>
+</dialog>
+<noscript><p>JavaScript is required to load this bilingual learning library.</p></noscript>
+</body>
+</html>
