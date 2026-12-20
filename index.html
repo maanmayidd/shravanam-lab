@@ -3,21 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shravanam Lab · ଶ୍ରବଣମ୍ ଲ୍ୟାବ୍</title>
+<title>Shravanam Lab · English–Odia Bhagavatam learning</title>
 <meta name="description" content="Listen, reflect and learn through bilingual Srimad Bhagavatam discourses.">
+<link rel="canonical" href="https://maanmayidd.github.io/shravanam-lab/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shravanam Lab">
 <meta property="og:title" content="Shravanam Lab · English–Odia Bhagavatam learning">
-<meta property="og:description" content="Watch the discourse, read summaries and explore six questions and answers in English and Odia.">
+<meta property="og:description" content="Listen, reflect and learn through bilingual Srimad Bhagavatam discourses.">
 <meta property="og:url" content="https://maanmayidd.github.io/shravanam-lab/">
+<meta property="og:image" content="https://maanmayidd.github.io/shravanam-lab/og-pA1rrdKUn5M.png">
+<meta property="og:image:secure_url" content="https://maanmayidd.github.io/shravanam-lab/og-pA1rrdKUn5M.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="From Knowledge to Divine Love – Shravanam Lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shravanam Lab · English–Odia Bhagavatam learning">
+<meta name="twitter:description" content="Listen, reflect and learn through bilingual Srimad Bhagavatam discourses.">
+<meta name="twitter:image" content="https://maanmayidd.github.io/shravanam-lab/og-pA1rrdKUn5M.png">
+<meta name="twitter:image:alt" content="From Knowledge to Divine Love – Shravanam Lab">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Oriya:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 </head>
-<body data-lang="both">
+<body data-lang="both" data-lesson="pA1rrdKUn5M">
 <a href="#main" class="skip">Skip to learning content</a>
 <header class="top">
   <a class="brand" href="#library" aria-label="Shravanam Lab home"><span class="lotus" aria-hidden="true">❀</span><span><strong>Shravanam Lab</strong><small lang="or">ଶ୍ରବଣମ୍ ଲ୍ୟାବ୍</small></span></a>
-  <nav aria-label="Page navigation"><a href="#watch">Watch</a><a href="#summary">Summary</a><a href="#questions">Questions</a></nav>
+  <nav aria-label="Page navigation"><a href="#watch">Watch</a><a href="#summary">Summary</a><a href="#questions">Questions</a><a href="#practice" data-extension hidden>Practice</a><a href="#application" data-extension hidden>Apply</a></nav>
   <div class="tools"><button id="themeOpen" class="outline"><span id="themeDot" class="theme-dot"></span> 108 Colors</button><button id="darkToggle" class="icon-btn" aria-label="Switch to dark mode" aria-pressed="false">☾</button></div>
 </header>
 <div class="shell">
@@ -37,18 +51,18 @@
       <h2 id="titleOr" lang="or">ଜ୍ଞାନରୁ ଦିବ୍ୟ ପ୍ରେମ</h2>
       <p class="hero-meta" id="meta">Canto 2 · Chapter 6 · 46 min</p>
       <p class="hero-quote">Listen with attention. Reflect with humility. Serve with love.</p>
-      <div class="actions"><a class="primary" href="#watch">Begin learning</a><button id="shareHero" class="outline">Share on WhatsApp</button></div>
+      <div class="actions"><a class="primary" href="#watch">Begin learning</a><button id="shareHero" class="outline">Share on WhatsApp</button><a class="outline" href="#sharing">More sharing options</a></div>
     </div>
   </section>
   <div class="language-bar" aria-label="Language selection">
-    <span>Language / ଭାଷା</span>
+    <span>Language / ଭାଷା</span><button class="outline" id="textSize" aria-pressed="false">A+ Larger text</button>
     <div class="segmented" role="group" aria-label="Content language"><button data-language="both" aria-pressed="true">Bilingual</button><button data-language="en" aria-pressed="false">English</button><button data-language="or" aria-pressed="false" lang="or">ଓଡ଼ିଆ</button></div>
   </div>
   <section id="watch" class="content-section">
     <div class="section-title"><h2>Listen to the discourse <span lang="or">· ଶ୍ରବଣ</span></h2></div>
     <div class="panel video-panel">
       <div class="video" id="video"></div>
-      <div class="video-footer"><span id="duration">~46 minutes</span><a id="sourceVideo" href="https://www.youtube.com/watch?v=pA1rrdKUn5M" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
+      <div class="video-footer"><span id="duration">46 min</span><a id="sourceVideo" href="https://www.youtube.com/watch?v=pA1rrdKUn5M" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
     </div>
   </section>
   <section id="summary" class="content-section">
@@ -64,7 +78,25 @@
     <div class="q-toolbar"><button class="outline" id="toggleAll">Reveal all answers</button></div>
     <div id="qaList"></div>
   </section>
-  <section class="panel source-note"><h3>About this learning pack</h3><p>AI-assisted learning adaptation of the spoken discourse, not a verbatim scripture translation. Automatic captions can misrecognize Sanskrit and proper names; verify exact quotations against the original recording and a trusted edition.</p><a id="shareBottom" href="https://wa.me/" class="primary" target="_blank" rel="noopener">Share the learning page</a></section>
+  <section id="practice" class="content-section" hidden>
+    <div class="section-title"><h2>Practise &amp; discover <span lang="or">· ଅଭ୍ୟାସ</span></h2></div>
+    <p class="muted bilingual"><span class="lang-en">Take your time. Check an answer in English or Odia, then try the thinking tasks.</span><span class="lang-or" lang="or">ସମୟ ନେଇ ଇଂରାଜୀ ବା ଓଡ଼ିଆରେ ଉତ୍ତର ଯାଞ୍ଚ କରନ୍ତୁ, ପରେ ଚିନ୍ତନମୂଳକ କାର୍ଯ୍ୟ କରନ୍ତୁ।</span></p>
+    <div id="practiceContent"></div>
+  </section>
+  <section id="application" class="content-section" hidden>
+    <div class="section-title"><h2>Apply in life <span lang="or">· ଜୀବନରେ ପ୍ରୟୋଗ</span></h2></div>
+    <div id="applicationContent"></div>
+  </section>
+  <section id="sharing" class="content-section">
+    <div class="section-title"><h2>Share this discourse <span lang="or">· ବାଣ୍ଟନ୍ତୁ</span></h2></div>
+    <div class="panel share-panel">
+      <img id="shareImage" width="1200" height="630" alt="Shravanam Lab lesson preview">
+      <div><h3>Share the learning page</h3><p class="muted">Each discourse has its own link and preview card. Instagram posts usually require uploading the image manually.</p>
+      <div class="actions share-tools"><a id="shareWa" class="primary" target="_blank" rel="noopener">WhatsApp</a><a id="shareFb" class="outline" target="_blank" rel="noopener">Facebook</a><a id="shareThreads" class="outline" target="_blank" rel="noopener">Threads</a><a id="shareInsta" class="outline" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><button class="outline" id="shareNative" hidden>Share…</button><a id="downloadImage" class="outline" download>Download share image</a><button id="copyLink" class="outline">Copy lesson link</button></div>
+      <p id="shareStatus" class="muted small" aria-live="polite"></p></div>
+    </div>
+  </section>
+  <section class="panel source-note"><h3>About this learning pack</h3><p>AI-assisted learning adaptation of the spoken discourse, not a verbatim scripture translation. Automatic captions can misrecognize Sanskrit and proper names; verify exact quotations against the original recording and a trusted edition.</p><p id="sourceDetails" hidden></p><a id="shareBottom" href="https://wa.me/" class="primary" target="_blank" rel="noopener">Share the learning page</a></section>
   <footer>PIE · Principle Is Everything <span>·</span> Architecting experiences for a better world.</footer>
 </main>
 <aside class="side right" aria-label="Learning journey">
@@ -76,6 +108,8 @@
     <a href="#watch"><span class="step">1</span><span><b>Listen</b><small>Original discourse</small></span></a>
     <a href="#summary"><span class="step">2</span><span><b>Understand</b><small>Bilingual summaries</small></span></a>
     <a href="#questions"><span class="step">3</span><span><b>Reflect</b><small>Six questions &amp; answers</small></span></a>
+    <a href="#practice" data-extension hidden><span class="step">4</span><span><b>Practise</b><small>Quizzes and guided activities</small></span></a>
+    <a href="#application" data-extension hidden><span class="step">5</span><span><b>Apply</b><small>Life lessons and Indian mini-cases</small></span></a>
   </nav>
   <div class="side-foot"><button class="outline full" id="resetProgress">Reset reflection progress</button><p class="muted small">Your progress and theme are stored only in this browser.</p></div>
 </aside>
@@ -90,3 +124,4 @@
 <noscript><p>JavaScript is required to load this bilingual learning library.</p></noscript>
 </body>
 </html>
+
