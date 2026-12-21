@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate crawlable theme/language pages and matching social cards after Jekyll."""
 import argparse, json, re, subprocess
+from datetime import datetime
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, features
 
@@ -97,6 +98,35 @@ def card(lesson,p,t,language,path):
     pf=font(language,True,27); w=d.textlength(pill,font=pf); box=d.textbbox((0,0),pill,font=pf)
     d.text((996-w/2,463-(box[3]+box[1])/2),pill,fill='#FFFFFF',font=pf)
     img.save(path,optimize=True)
+def lesson_slugs(lessons):
+    """Date + verified scripture reference, without guessing missing metadata."""
+    used=set()
+    slugs={}
+    for lesson in lessons:
+        date=''
+        for fmt in ('%d %B %Y','%d %b %Y','%Y-%m-%d','%d.%m.%Y'):
+            try:
+                date=datetime.strptime(lesson.get('date',''),fmt).strftime('%Y-%m-%d')+'-'
+                break
+            except (ValueError,TypeError):
+                pass
+        ref=f"sb-{lesson['canto']:02d}-{lesson['chapter']:02d}"
+        verses=str(lesson.get('verses','')).strip()
+        if re.fullmatch(r'\d+(?:\s*[-–—]\s*\d+)?',verses):
+            ref+='-'+'-'.join(f'{int(v):02d}' for v in re.findall(r'\d+',verses))
+        base=date+ref
+        slug=base
+        n=2
+        while slug in used:
+            slug=f'{base}-part-{n}'
+            n+=1
+        used.add(slug)
+        slugs[lesson['id']]=slug
+    return slugs
+
+def version_script(html):
+    return re.sub(r'src="app\.js(?:\?[^"]*)?"','src="app.js?v=20261221-readable-slugs"',html)
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--source',type=Path,default=Path('.'));ap.add_argument('--output',type=Path,default=Path('_site'));ap.add_argument('--only',type=int,nargs='*');a=ap.parse_args()
     a.output.mkdir(parents=True,exist_ok=True)
@@ -105,6 +135,11 @@ def main():
     assert {p['id'] for p in palettes}==set(range(1,109)), 'Expected all 108 ColorsLab palettes'
     tokens={str(p['id']):theme(p) for p in palettes}
     (a.output/'theme-tokens.json').write_text(json.dumps(tokens,separators=(',',':')))
+    slugs=lesson_slugs(lessons)
+    (a.output/'lesson-slugs.json').write_text(json.dumps(slugs,separators=(',',':')))
+    index=a.output/'index.html'
+    if index.exists():
+        index.write_text(version_script(index.read_text()))
     for l in lessons:
         for language in ('en','or'):
             stem=l['id']+('-or' if language=='or' else '')
@@ -113,9 +148,15 @@ def main():
                 if a.only and p['id'] not in a.only: continue
                 suffix='' if p['id']==DEFAULT else f"-theme-{p['id']}"
                 page=f'lesson-{stem}{suffix}.html'; image=f'og-{stem}{suffix}.png'
-                html=template.replace(f'lesson-{stem}.html',page).replace(f'og-{stem}.png',image+'?v=pie-colors-1')
+                localized='odia' if language=='or' else 'english'
+                readable=f'{slugs[l["id"]]}-{localized}{suffix}.html'
+                # Both legacy and readable routes serve the same lesson, and
+                # canonical/OG URL points at the date-and-scripture route.
+                html=version_script(template.replace(f'lesson-{stem}.html',readable).replace(f'og-{stem}.png',image+'?v=pie-colors-1'))
                 html=re.sub(r'<body(?:\s+data-theme-id="\d+")?',f'<body data-theme-id="{p["id"]}"',html,count=1)
                 (a.output/page).write_text(html)
+                (a.output/readable).write_text(html)
                 card(l,p,tokens[str(p['id'])],language,a.output/image)
     print(f"Generated themed sharing pages and cards for {len(lessons)} lessons; {len(palettes)} palettes.")
 if __name__=='__main__': main()
+
