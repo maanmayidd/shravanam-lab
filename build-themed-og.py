@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate crawlable theme/language pages and matching social cards after Jekyll."""
-import argparse, json, re, subprocess
+import argparse, hashlib, json, re, subprocess
 from datetime import datetime
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, features
@@ -124,12 +124,14 @@ def lesson_slugs(lessons):
         slugs[lesson['id']]=slug
     return slugs
 
-def version_script(html):
-    return re.sub(r'src="app\.js(?:\?[^"]*)?"','src="app.js?v=20261221-readable-slugs"',html)
+def version_script(html,version):
+    return re.sub(r'src="app\.js(?:\?[^"]*)?"',f'src="app.js?v={version}"',html)
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--source',type=Path,default=Path('.'));ap.add_argument('--output',type=Path,default=Path('_site'));ap.add_argument('--only',type=int,nargs='*');a=ap.parse_args()
     a.output.mkdir(parents=True,exist_ok=True)
+    # Change cache keys whenever learning content or its renderer changes.
+    version=hashlib.sha256((a.source/'lessons.json').read_bytes()+(a.source/'app.js').read_bytes()).hexdigest()[:16]
     lessons=json.loads((a.source/'lessons.json').read_text())
     palettes=json.loads((a.source/'palettes.json').read_text())['palettes']
     assert {p['id'] for p in palettes}==set(range(1,109)), 'Expected all 108 ColorsLab palettes'
@@ -139,7 +141,7 @@ def main():
     (a.output/'lesson-slugs.json').write_text(json.dumps(slugs,separators=(',',':')))
     index=a.output/'index.html'
     if index.exists():
-        index.write_text(version_script(index.read_text()))
+        index.write_text(version_script(index.read_text(),version))
     for l in lessons:
         for language in ('en','or'):
             stem=l['id']+('-or' if language=='or' else '')
@@ -152,11 +154,12 @@ def main():
                 readable=f'{slugs[l["id"]]}-{localized}{suffix}.html'
                 # Both legacy and readable routes serve the same lesson, and
                 # canonical/OG URL points at the date-and-scripture route.
-                html=version_script(template.replace(f'lesson-{stem}.html',readable).replace(f'og-{stem}.png',image+'?v=pie-colors-1'))
+                html=version_script(template.replace(f'lesson-{stem}.html',readable).replace(f'og-{stem}.png',image+'?v=pie-colors-1'),version)
                 html=re.sub(r'<body(?:\s+data-theme-id="\d+")?',f'<body data-theme-id="{p["id"]}"',html,count=1)
                 (a.output/page).write_text(html)
                 (a.output/readable).write_text(html)
                 card(l,p,tokens[str(p['id'])],language,a.output/image)
     print(f"Generated themed sharing pages and cards for {len(lessons)} lessons; {len(palettes)} palettes.")
 if __name__=='__main__': main()
+
 
