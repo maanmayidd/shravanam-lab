@@ -36,7 +36,9 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y fonts-noto-core fonts-dejavu-core
           python -m pip install Pillow==11.3.0
+          sudo chown -R "$(id -u):$(id -g)" _site
           python build-themed-og.py --source . --output _site
+          sed -i 's/href="styles.css"/href="styles.css?v=pie-colors-1"/g; s/src="app.js"/src="app.js?v=pie-colors-1"/g' _site/*.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
 
