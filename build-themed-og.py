@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate crawlable theme/language pages and matching social cards after Jekyll."""
-import argparse, hashlib, json, re, subprocess
+import argparse, hashlib, json, re, subprocess, shutil
 from datetime import datetime
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, features
@@ -81,7 +81,7 @@ def card(lesson,p,t,language,path):
     d.line((88,178,817,178),fill=t['border'],width=3)
     sh='ଶ୍ରୀମଦ୍ ଭାଗବତ' if oriya else 'Srimad Bhagavatam'
     separator="  –  " if oriya else "  •  "
-    scripture=f"{sh}{separator}{lesson['canto']}.{lesson['chapter']}"+(f".{lesson['verses']}" if lesson.get('verses') else '')
+    scripture=(lesson.get("scriptureLabelOr") if oriya else lesson.get("scriptureLabel")) or (f"{sh}{separator}{lesson['canto']}.{lesson['chapter']}"+(f".{lesson['verses']}" if lesson.get('verses') else ''))
     d.text((88,205),scripture,font=font(language,True,28),fill=t['accent'])
     title=lesson['titleOr' if oriya else 'title']
     lines,f=wrapped(d,title,language,725)
@@ -110,7 +110,7 @@ def lesson_slugs(lessons):
                 break
             except (ValueError,TypeError):
                 pass
-        ref=f"sb-{lesson['canto']:02d}-{lesson['chapter']:02d}"
+        ref=lesson.get("slugRef") or f"sb-{lesson['canto']:02d}-{lesson['chapter']:02d}"
         verses=str(lesson.get('verses','')).strip()
         if re.fullmatch(r'\d+(?:\s*[-–—]\s*\d+)?',verses):
             ref+='-'+'-'.join(f'{int(v):02d}' for v in re.findall(r'\d+',verses))
@@ -158,7 +158,10 @@ def main():
                 html=re.sub(r'<body(?:\s+data-theme-id="\d+")?',f'<body data-theme-id="{p["id"]}"',html,count=1)
                 (a.output/page).write_text(html)
                 (a.output/readable).write_text(html)
-                card(l,p,tokens[str(p['id'])],language,a.output/image)
+                if p["id"]==DEFAULT and l.get("scriptureLabel") and (a.source/f"og-{stem}.png").is_file():
+                    shutil.copyfile(a.source/f"og-{stem}.png",a.output/image)
+                else:
+                    card(l,p,tokens[str(p['id'])],language,a.output/image)
     print(f"Generated themed sharing pages and cards for {len(lessons)} lessons; {len(palettes)} palettes.")
 if __name__=='__main__': main()
 
